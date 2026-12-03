@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Sparks &bull; Minimal Quote Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background gradients -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <header class="app-header">
+    <div class="logo">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+      </svg>
+      <span class="logo-text">Daily Sparks</span>
+    </div>
+
+    <div class="header-actions">
+      <!-- Category Filter Dropdown -->
+      <div class="select-wrapper">
+        <select id="categorySelect" aria-label="Filter by category">
+          <option value="All">All Categories</option>
+          <option value="Wisdom">Wisdom</option>
+          <option value="Inspiration">Inspiration</option>
+          <option value="Philosophy">Philosophy</option>
+          <option value="Courage">Courage</option>
+          <option value="Action">Action</option>
+          <option value="Growth">Growth</option>
+          <option value="Perseverance">Perseverance</option>
+          <option value="Mindset">Mindset</option>
+        </select>
+      </div>
+
+      <!-- Favorites toggle -->
+      <button id="favoritesBtn" class="icon-btn" title="View Saved Quotes" aria-label="View Saved Quotes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="badge" id="favBadge">0</span>
+      </button>
+
+      <!-- Theme Switcher -->
+      <button id="themeToggle" class="icon-btn" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="quote-card-wrapper">
+      <div class="quote-card" id="quoteCard">
+        <!-- Top Category Badge and Favorite Icon -->
+        <div class="card-header">
+          <span class="category-pill" id="quoteCategory">Wisdom</span>
+          <button id="likeBtn" class="icon-btn heart-btn" title="Save Quote" aria-label="Save Quote">
+            <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Decorative quote symbol -->
+        <div class="quote-mark">
+          <svg viewBox="0 0 32 32" fill="currentColor">
+            <path d="M10 8c-3.3 0-6 2.7-6 6v10h10V14h-6c0-2.2 1.8-4 4-4V8zm14 0c-3.3 0-6 2.7-6 6v10h10V14h-6c0-2.2 1.8-4 4-4V8z"/>
+          </svg>
+        </div>
+
+        <!-- Quote Body -->
+        <div class="quote-body">
+          <blockquote class="quote-text" id="quoteText">
+            Simplicity is the ultimate sophistication.
+          </blockquote>
+          
+          <div class="author-row">
+            <span class="author-line"></span>
+            <cite class="quote-author" id="quoteAuthor">Leonardo da Vinci</cite>
+          </div>
+        </div>
+
+        <!-- Card Actions & Primary Button -->
+        <div class="card-footer">
+          <div class="utility-actions">
+            <!-- Copy button -->
+            <button id="copyBtn" class="action-btn" title="Copy to clipboard (C)" aria-label="Copy quote">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy</span>
+            </button>
+
+            <!-- Text to Speech -->
+            <button id="speakBtn" class="action-btn" title="Listen to quote" aria-label="Listen to quote">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span>Listen</span>
+            </button>
+
+            <!-- Share to Twitter / X -->
+            <button id="shareBtn" class="action-btn" title="Share quote" aria-label="Share quote">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                <polyline points="16 6 12 2 8 6"></polyline>
+                <line x1="12" y1="2" x2="12" y2="15"></line>
+              </svg>
+              <span>Share</span>
+            </button>
+          </div>
+
+          <!-- The primary "New Quote" button -->
+          <button id="newQuoteBtn" class="btn-primary" aria-label="Generate new quote">
+            <svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span>New Quote</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick keyboard helper hint -->
+      <footer class="shortcuts-hint">
+        <span class="hint-item"><kbd>Space</kbd> or <kbd>N</kbd> New Quote</span>
+        <span class="hint-dot">&bull;</span>
+        <span class="hint-item"><kbd>C</kbd> Copy</span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Saved Quotes Modal / Drawer -->
+  <div id="favoritesModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <h3>Saved Quotes</h3>
+        </div>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Close saved quotes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="favoritesList">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="alert" aria-live="polite">
+    <svg class="toast-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastMessage">Quote copied to clipboard!</span>
+  </div>
+
+  <script src="quotes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

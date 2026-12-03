@@ -1,0 +1,13 @@
+{
+  "name": "minimal-quote-generator",
+  "version": "1.0.0",
+  "description": "A clean, minimal, responsive quote generator web application",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": ["quotes", "minimal", "app", "javascript"],
+  "author": "",
+  "license": "MIT"
+}
+
