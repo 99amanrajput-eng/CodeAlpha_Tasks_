@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LingoFlow &bull; Interactive Language Learning</title>
+  <!-- Google Fonts: Plus Jakarta Sans for UI + Newsreader for elegant reading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Header & Top Navigation Bar -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M2 12h5l3 8 4-16 3 8h5"></path>
+          </svg>
+        </div>
+        <div class="logo-title-group">
+          <span class="logo-name">LingoFlow</span>
+          <span class="logo-tagline">Language Master</span>
+        </div>
+      </div>
+
+      <!-- Center Language Switcher -->
+      <div class="language-selector-wrap">
+        <select id="languageSelect" class="lang-dropdown" aria-label="Select Target Language">
+          <option value="es">🇪🇸 Spanish (Español)</option>
+          <option value="fr">🇫🇷 French (Français)</option>
+          <option value="de">🇩🇪 German (Deutsch)</option>
+          <option value="ja">🇯🇵 Japanese (日本語)</option>
+          <option value="it">🇮🇹 Italian (Italiano)</option>
+        </select>
+      </div>
+
+      <!-- Top Right Stats & Actions -->
+      <div class="header-controls">
+        <!-- Streak Counter -->
+        <div class="stat-pill streak-pill" title="Daily Learning Streak">
+          <span class="stat-icon">🔥</span>
+          <span id="streakDisplay" class="stat-value">1 Day</span>
+        </div>
+
+        <!-- Total XP Counter -->
+        <div class="stat-pill xp-pill" title="Experience Points">
+          <span class="stat-icon">⚡</span>
+          <span id="xpDisplay" class="stat-value">0 XP</span>
+        </div>
+
+        <!-- Audio Sound Effects Toggle -->
+        <button id="soundToggle" class="icon-btn" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+          <svg class="sound-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg class="sound-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <!-- Theme Toggle (Dark / Light) -->
+        <button id="themeToggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Dark and Light Mode">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Cloud Sync & Backup Button -->
+        <button id="syncBtn" class="icon-btn sync-btn" title="Sync & Backup" aria-label="Cloud Sync and Backup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="nav-bar">
+      <div class="nav-inner">
+        <button class="nav-tab-btn active" data-tab="lessons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Daily Lessons</span>
+        </button>
+
+        <button class="nav-tab-btn" data-tab="flashcards">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+          <span>Flashcards</span>
+        </button>
+
+        <button class="nav-tab-btn" data-tab="quiz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>Practice Quiz</span>
+        </button>
+
+        <button class="nav-tab-btn" data-tab="dictionary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Vocabulary Bank</span>
+        </button>
+
+        <button class="nav-tab-btn" data-tab="progress">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Progress &amp; Stats</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-main">
+
+    <!-- ======================================================================
+         TAB 1: DAILY LESSONS VIEW
+         ====================================================================== -->
+    <section id="lessonsView" class="tab-view active">
+      <div class="view-header">
+        <div class="view-title-group">
+          <h2>Daily Bite-Sized Lessons</h2>
+          <p>Master new words, grammar concepts, and real-life conversational phrases.</p>
+        </div>
+
+        <div class="view-filters">
+          <label for="lessonCategoryFilter" class="visually-hidden">Filter category</label>
+          <select id="lessonCategoryFilter" class="custom-select">
+            <option value="all">All Categories</option>
+            <option value="vocabulary">Vocabulary</option>
+            <option value="phrases">Daily Phrases</option>
+            <option value="grammar">Grammar</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Lesson Progress Bar -->
+      <div class="lesson-progress-wrap">
+        <div class="progress-info">
+          <span>Lesson Progress</span>
+          <span id="lessonProgressText" class="progress-count">1 of 10</span>
+        </div>
+        <div class="progress-track">
+          <div id="lessonProgressBar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Active Lesson Card -->
+      <div class="lesson-card" id="lessonCard">
+        <div class="lesson-card-header">
+          <span class="badge-pill" id="lessonCatBadge">Lesson Item</span>
+          <div class="audio-controls-row">
+            <button id="lessonSpeakBtn" class="audio-action-btn" title="Listen (Normal speed)" aria-label="Listen normal speed">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span>Listen</span>
+            </button>
+            <button id="lessonSlowBtn" class="audio-action-btn slow-btn" title="Listen (Slow pronunciation)" aria-label="Listen slow pronunciation">
+              <span>🐢 Slow</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lesson-main-content">
+          <h1 class="lesson-term" id="lessonTerm">Hola</h1>
+          <p class="lesson-phonetic" id="lessonPronunciation">[ OH-lah ]</p>
+          <div class="lesson-divider"></div>
+          <div class="lesson-translation-box">
+            <span class="trans-label">Meaning:</span>
+            <p class="lesson-translation" id="lessonTranslation">Hello</p>
+          </div>
+        </div>
+
+        <!-- Context Example Section -->
+        <div class="lesson-example-card">
+          <div class="example-label">Example in Context:</div>
+          <div class="example-text" id="lessonExample">“¡Hola! ¿Cómo estás?”</div>
+          <div class="example-trans" id="lessonExampleTrans">Hello! How are you?</div>
+        </div>
+
+        <!-- Grammar / Learning Tip Box -->
+        <div class="lesson-grammar-box" id="lessonGrammarBox">
+          <div class="grammar-icon">💡</div>
+          <div class="grammar-text" id="lessonGrammarNote">
+            The letter "h" is always silent in Spanish.
+          </div>
+        </div>
+
+        <!-- Lesson Card Actions -->
+        <div class="lesson-footer">
+          <button id="lessonReviewBtn" class="btn-subtle" title="Add to review queue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 14 14"></polyline>
+            </svg>
+            <span>Need Practice</span>
+          </button>
+
+          <button id="lessonMasterBtn" class="btn-primary" title="Mark this item as mastered">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Mark Mastered (+10 XP)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card Step Controls -->
+      <div class="lesson-nav-controls">
+        <button id="lessonPrevBtn" class="step-btn" aria-label="Previous lesson item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Previous</span>
+        </button>
+        <span class="keyboard-hint">Tip: Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> arrows to navigate</span>
+        <button id="lessonNextBtn" class="step-btn" aria-label="Next lesson item">
+          <span>Next</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         TAB 2: INTERACTIVE 3D FLASHCARDS VIEW
+         ====================================================================== -->
+    <section id="flashcardsView" class="tab-view">
+      <div class="view-header">
+        <div class="view-title-group">
+          <h2>Interactive 3D Flashcards</h2>
+          <p>Click the card or press <kbd>Space</kbd> to flip between the foreign term and English meaning.</p>
+        </div>
+
+        <!-- Category Pills -->
+        <div class="pill-group" id="flashcardCatPills">
+          <button class="pill-btn active" data-category="all">All</button>
+          <button class="pill-btn" data-category="vocabulary">Vocabulary</button>
+          <button class="pill-btn" data-category="phrases">Phrases</button>
+          <button class="pill-btn" data-category="grammar">Grammar</button>
+        </div>
+      </div>
+
+      <!-- Flashcard Deck Area -->
+      <div class="flashcard-container">
+        <div class="flashcard-scene">
+          <div class="flashcard-3d" id="flashcard">
+            <!-- FRONT SIDE -->
+            <div class="flashcard-face flashcard-front">
+              <div class="fc-header">
+                <span class="category-pill" id="fcFrontCategory">VOCABULARY</span>
+                <button class="icon-btn fc-audio-btn" id="fcFrontSpeak" title="Listen pronunciation">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                </button>
+              </div>
+              <div class="fc-center">
+                <h3 class="fc-term" id="fcFrontTerm">Hola</h3>
+                <p class="fc-phonetic" id="fcFrontPhonetic">[ OH-lah ]</p>
+              </div>
+              <div class="fc-footer">
+                <span class="flip-hint">Click card or press <kbd>Space</kbd> to reveal meaning</span>
+              </div>
+            </div>
+
+            <!-- BACK SIDE -->
+            <div class="flashcard-face flashcard-back">
+              <div class="fc-header">
+                <span class="category-pill trans-pill">TRANSLATION</span>
+                <button class="icon-btn fc-audio-btn" id="fcBackSpeak" title="Listen pronunciation">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                </button>
+              </div>
+              <div class="fc-center">
+                <h3 class="fc-trans" id="fcBackTranslation">Hello</h3>
+                <p class="fc-example" id="fcBackExample">Example: “¡Hola! ¿Cómo estás?”</p>
+                <p class="fc-grammar" id="fcBackGrammar">Tip: The "h" is silent.</p>
+              </div>
+              <div class="fc-footer">
+                <span class="flip-hint">Click to flip back</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcard Controls -->
+        <div class="flashcard-controls">
+          <div class="fc-deck-nav">
+            <button id="fcPrevBtn" class="icon-btn" title="Previous card" aria-label="Previous card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <span id="fcCounter" class="fc-counter">1 / 15</span>
+            <button id="fcNextBtn" class="icon-btn" title="Next card" aria-label="Next card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+            <button id="fcShuffleBtn" class="icon-btn" title="Shuffle Deck" aria-label="Shuffle Deck">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Spaced Repetition Response Buttons -->
+          <div class="fc-response-actions">
+            <button id="fcStudyAgainBtn" class="btn-review" title="I need to practice this card again">
+              <span>✕ Need Practice</span>
+            </button>
+            <button id="fcFlipBtn" class="btn-subtle" title="Flip Card">
+              <span>🔄 Flip Card</span>
+            </button>
+            <button id="fcKnowItBtn" class="btn-know" title="I know this card well!">
+              <span>✓ Got It! (+5 XP)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         TAB 3: PRACTICE TESTS & QUIZZES VIEW
+         ====================================================================== -->
+    <section id="quizView" class="tab-view">
+      <!-- 1. Quiz Start Screen -->
+      <div id="quizStartScreen" class="quiz-screen">
+        <div class="quiz-hero-card">
+          <div class="quiz-hero-icon">🏆</div>
+          <h2>Ready to Test Your Skills?</h2>
+          <p>Practice with interactive multiple choice, translations, and listening comprehension challenges.</p>
+
+          <div class="quiz-config-wrap">
+            <div class="config-field">
+              <label for="quizCategorySelect">Select Quiz Category:</label>
+              <select id="quizCategorySelect" class="custom-select">
+                <option value="all">Comprehensive (All Categories)</option>
+                <option value="vocabulary">Vocabulary Essentials</option>
+                <option value="phrases">Daily Conversational Phrases</option>
+                <option value="grammar">Grammar &amp; Rules</option>
+              </select>
+            </div>
+            <button id="quizStartBtn" class="btn-primary start-quiz-cta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span>Start Practice Test</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Active Quiz Playing Screen -->
+      <div id="quizPlayScreen" class="quiz-screen hidden">
+        <div class="quiz-play-header">
+          <div class="quiz-meta-info">
+            <span id="quizQuestionTypeBadge" class="badge-pill">Translation Challenge</span>
+            <span class="quiz-counter">
+              Question <span id="quizCurrentQuestion">1</span> of <span id="quizTotalQuestions">5</span>
+            </span>
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressBar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="quiz-question-box">
+          <h3 id="quizQuestionPrompt" class="quiz-prompt-text">What does "Hola" mean?</h3>
+          <button id="quizAudioPlayBtn" class="quiz-audio-bubble hidden" title="Listen to question prompt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <span>Play Audio</span>
+          </button>
+        </div>
+
+        <!-- 4 Option Choices Grid -->
+        <div id="quizOptionsContainer" class="quiz-options-grid">
+          <!-- Dynamically populated buttons -->
+        </div>
+
+        <!-- Instant Feedback Box -->
+        <div id="quizFeedbackBox" class="quiz-feedback hidden">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Bottom Continue Button -->
+        <div class="quiz-play-footer">
+          <button id="quizNextBtn" class="btn-primary quiz-continue-btn hidden">
+            <span>Continue</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Quiz Results Summary Screen -->
+      <div id="quizResultsScreen" class="quiz-screen hidden">
+        <div class="quiz-results-card">
+          <div class="results-celebration-icon">🎯</div>
+          <h2>Practice Test Complete!</h2>
+          <div class="results-score-row">
+            <div class="score-card">
+              <span class="score-label">Final Score</span>
+              <span id="quizFinalScore" class="score-val">5 / 5</span>
+            </div>
+            <div class="score-card">
+              <span class="score-label">Accuracy</span>
+              <span id="quizAccuracyBadge" class="score-val">100%</span>
+            </div>
+            <div class="score-card">
+              <span class="score-label">XP Gained</span>
+              <span id="quizXPEarned" class="score-val highlight">+75 XP</span>
+            </div>
+          </div>
+
+          <!-- Mistakes review list -->
+          <div class="results-review-section">
+            <h4>Question Breakdown &amp; Answers</h4>
+            <div id="quizReviewList" class="review-items-container">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="results-actions">
+            <button id="quizRestartBtn" class="btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              <span>Take Another Quiz</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         TAB 4: VOCABULARY BANK & DICTIONARY VIEW
+         ====================================================================== -->
+    <section id="dictionaryView" class="tab-view">
+      <div class="view-header">
+        <div class="view-title-group">
+          <h2>Vocabulary Bank &amp; Explorer</h2>
+          <p>Search all words, study pronunciations, and track your mastery status.</p>
+        </div>
+
+        <div class="dict-filter-toolbar">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="dictSearch" placeholder="Search word, translation, or pronunciation..." aria-label="Search vocabulary">
+          </div>
+
+          <select id="dictCategoryFilter" class="custom-select" aria-label="Filter category">
+            <option value="all">All Categories</option>
+            <option value="vocabulary">Vocabulary</option>
+            <option value="phrases">Daily Phrases</option>
+            <option value="grammar">Grammar</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dict-count-bar">
+        <span id="dictCount">Loading words...</span>
+      </div>
+
+      <!-- Words Card Grid -->
+      <div id="dictGrid" class="dict-grid">
+        <!-- Dynamically injected -->
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         TAB 5: PROGRESS & MASTERY DASHBOARD
+         ====================================================================== -->
+    <section id="progressView" class="tab-view">
+      <div class="view-header">
+        <div class="view-title-group">
+          <h2>Your Learning Journey</h2>
+          <p>Track your experience, fluency level, streaks, and mastery progress.</p>
+        </div>
+      </div>
+
+      <!-- Level Card -->
+      <div class="level-showcase-card">
+        <div class="level-header">
+          <div class="level-badge-large">
+            <span class="level-star">⭐</span>
+            <span class="level-num">Level <span id="statsLevelNumber">1</span></span>
+          </div>
+          <div class="level-title-group">
+            <h3 id="statsLevelTitle">Novice Explorer</h3>
+            <span id="statsLevelXP" class="level-xp-text">0 / 100 XP</span>
+          </div>
+        </div>
+        <div class="progress-track level-track">
+          <div id="statsLevelBar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Key Metrics Grid -->
+      <div class="stats-metric-grid">
+        <div class="metric-card">
+          <div class="metric-icon">🔥</div>
+          <div class="metric-value" id="statsStreakDays">1 Day</div>
+          <div class="metric-label">Daily Streak</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon">🎓</div>
+          <div class="metric-value" id="statsMasteredCount">0</div>
+          <div class="metric-label">Words Mastered</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon">🔄</div>
+          <div class="metric-value" id="statsReviewCount">0</div>
+          <div class="metric-label">In Review Queue</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon">🎯</div>
+          <div class="metric-value" id="statsAccuracy">0%</div>
+          <div class="metric-label">Quiz Accuracy</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-icon">📝</div>
+          <div class="metric-value" id="statsQuizzesTaken">0</div>
+          <div class="metric-label">Quizzes Completed</div>
+        </div>
+      </div>
+
+      <!-- Danger / Reset Zone -->
+      <div class="danger-zone-card">
+        <div>
+          <h4>Reset Language Progress</h4>
+          <p>Clear your mastered words and quiz statistics for the currently selected language.</p>
+        </div>
+        <button id="resetLangBtn" class="btn-danger">Reset Progress</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       MODAL: CLOUD SYNC & BACKUP MANAGEMENT
+       ====================================================================== -->
+  <div id="syncModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+          </svg>
+          <h3>Cloud Sync &amp; Progress Backup</h3>
+        </div>
+        <button id="closeSyncModal" class="icon-btn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 1. Offline JSON Backup / Restore -->
+        <div class="sync-section">
+          <h4>📁 Local File Backup &amp; Restore</h4>
+          <p class="section-desc">Download a backup file of all your mastered words, streaks, and XP, or restore from a previous backup.</p>
+          <div class="sync-btn-row">
+            <button id="exportDataBtn" class="btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Export Progress (JSON)</span>
+            </button>
+
+            <label class="btn-subtle file-upload-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>Import Progress</span>
+              <input type="file" id="importDataInput" accept=".json" class="visually-hidden">
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-divider"></div>
+
+        <!-- 2. Firebase Backend Cloud Sync Configuration -->
+        <div class="sync-section">
+          <h4>🔥 Firebase Cloud Sync (Optional)</h4>
+          <p class="section-desc">Sync your learning progress across multiple devices using Firebase Realtime Database or Firestore.</p>
+
+          <div class="form-group">
+            <label for="firebaseApiKey">Firebase API Key:</label>
+            <input type="text" id="firebaseApiKey" class="text-input" placeholder="AIzaSy...">
+          </div>
+
+          <div class="form-group">
+            <label for="firebaseProjectId">Firebase Project ID:</label>
+            <input type="text" id="firebaseProjectId" class="text-input" placeholder="my-lingoflow-app">
+          </div>
+
+          <div class="sync-btn-row">
+            <button id="saveFirebaseBtn" class="btn-subtle">Save Credentials</button>
+            <button id="testSyncBtn" class="btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              <span>Sync with Cloud Now</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="toast" role="alert" aria-live="polite">
+    <span class="toast-indicator"></span>
+    <span id="toastMessage">Welcome to LingoFlow!</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data/curriculum.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+

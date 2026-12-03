@@ -1,0 +1,23 @@
+{
+  "name": "lingoflow-language-learning-app",
+  "version": "1.0.0",
+  "description": "Interactive language learning application with lessons, audio pronunciations, flashcards, quizzes, and progress sync",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "language-learning",
+    "flashcards",
+    "quiz",
+    "pronunciation",
+    "spanish",
+    "french",
+    "german",
+    "japanese",
+    "italian"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+
